@@ -3,7 +3,7 @@
  * Plugin Name: Import / Export Customizer Settings
  * Plugin URI: https://wpastra.com/
  * Description: This plugin is an add-on for the Astra WordPress Theme. It will help in Import Export Customizer settings.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Brainstorm Force
  * Author URI: http://www.brainstormforce.com
  * Text Domain: astra-import-export
@@ -11,10 +11,14 @@
  * @package Import / Export Customizer Settings
  */
 
+if ( 'astra' !== get_template() ) {
+	return;
+}
+
 /**
  * Set constants.
  */
-define( 'ASTRA_IMPORT_EXPORT_VER', '1.0.2' );
+define( 'ASTRA_IMPORT_EXPORT_VER', '1.0.3' );
 define( 'ASTRA_IMPORT_EXPORT_FILE', __FILE__ );
 define( 'ASTRA_IMPORT_EXPORT_BASE', plugin_basename( ASTRA_IMPORT_EXPORT_FILE ) );
 define( 'ASTRA_IMPORT_EXPORT_DIR', plugin_dir_path( ASTRA_IMPORT_EXPORT_FILE ) );
@@ -39,7 +43,14 @@ add_action( 'plugins_loaded', 'astra_import_export_setup' );
  * @return Array
  */
 function aix_plugin_action_links( $links ) {
-	$links[] = '<a href="' . esc_url( get_admin_url( null, 'themes.php?page=astra' ) ) . '">' . __( 'Settings', 'astra-import-export' ) . '</a>';
+
+	$page_slug = 'astra';
+
+	if ( is_callable( 'Astra_Admin_Settings::get_theme_page_slug' ) ) {
+		$page_slug = Astra_Admin_Settings::get_theme_page_slug();
+	}
+
+	$links[] = '<a href="' . esc_url( get_admin_url( null, 'themes.php?page=' . $page_slug ) ) . '">' . __( 'Settings', 'astra-import-export' ) . '</a>';
 
 	return $links;
 }

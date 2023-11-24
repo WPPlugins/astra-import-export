@@ -3,9 +3,9 @@ Contributors: brainstormforce
 Donate link: https://www.brainstormforce.com/payment/
 Requires at least: 4.4
 Tags: astra addons export, import, settings, customizer settings, theme settings, theme options
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 Requires PHP: 5.4
-Tested up to: 6.1
+Tested up to: 6.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,8 @@ It is an easy-to-use plugin for the Astra theme that lets you import-export cust
 <strong>Note:</strong>
 
 This Import/Export plugin is created only for the <a href="https://wpastra.com/?utm_source=wp-repo&utm_campaign=home-page-banner-for-astra-theme&utm_medium=description">Astra theme</a>. You should have the Astra theme installed and activated on your website.
+
+[Try it out on a free dummy site](https://bsf.io/astra-import-export-demo)
 
 == Installation ==
 
@@ -41,6 +43,9 @@ No! This plugin will only work with the Astra theme.
 Yes! Astra Pro settings that are available with customizer can be imported/exported with this plugin.
 
 == Changelog ==
+
+= 1.0.7 = 
+- Improvement: Compatibility with Astra 4.0.0.
 
 = 1.0.6 = 
 - Fix: PHP notice while importing the settings - Undefined index astra-addons
